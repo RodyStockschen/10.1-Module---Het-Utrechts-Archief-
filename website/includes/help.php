@@ -64,7 +64,7 @@ $mapUrl  = 'https://hetutrechtsarchief.nl/beeldmateriaal/detail/e829b91f-9834-a4
                         <div>
                             <div class="help__step-head">
                                 <h3><?= e(t('help.step4_title')) ?></h3>
-                                <!-- Mini-tijdlijn: lichte knoppen + één donkere "huidige plek" -->
+                                <!-- Mini-tijdlijn: balk met bolletjes + één donker bolletje (de plek van nu) -->
                                 <span class="help__sample-timeline" aria-hidden="true"><span></span><span class="is-now"></span><span></span><span></span></span>
                             </div>
                             <p><?= e(t('help.step4_text')) ?></p>

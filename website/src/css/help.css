@@ -310,7 +310,7 @@
 
 /* Mini-voorbeelden van de echte knoppen. */
 /* Mini-versie van het rode label in de video (player.css): pil met een
-   witte stip en een zachte rode rand eromheen (de "puls"). */
+   witte stip. Net als het echte label zonder puls eromheen. */
 .help__sample-hotspot {
     display: inline-flex;
     align-items: center;
@@ -319,12 +319,12 @@
     padding: 0 9px 0 7px;
     border: 2px solid #fff;
     border-radius: 999px;
-    background: var(--red);
+    background: var(--red-dark); /* zelfde donkerrood als het label in de video */
     color: #fff;
     font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow: 0 0 0 4px rgba(228, 68, 33, 0.25), 0 1px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .help__sample-hotspot::before {
@@ -336,33 +336,72 @@
     background: #fff;
 }
 
-/* Mini-tijdlijn: lichtrode balk, rode locaties, donkerrode "nu" met lijntje. */
+/* Mini-tijdlijn (zoals die onder de film): rode balk met bolletjes om en om
+   boven en onder, één donkerrood bolletje (de plek van nu) en het witte
+   lijntje. Elke <span> is een steeltje; het bolletje is zijn ::before. */
 .help__sample-timeline {
+    position: relative;
     display: inline-flex;
-    gap: 6px;
-    padding: 0 6px;
-    background: var(--red-light);
+    justify-content: space-around;
+    width: 112px;
+    height: 36px;
 }
 
-.help__sample-timeline span {
-    width: 30px;
-    height: 16px;
+/* De balk (van 15px tot 21px van boven) */
+.help__sample-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 15px;
+    height: 6px;
     background: var(--red-deep);
 }
 
-.help__sample-timeline span.is-now {
+/* Steeltje boven de balk (van 6px tot 15px) … */
+.help__sample-timeline span {
     position: relative;
-    background: var(--red-dark);
+    width: 2px;
+    height: 9px;
+    margin-top: 6px;
+    background: var(--red-deep);
 }
 
+/* … of eronder (van 21px tot 30px), om en om */
+.help__sample-timeline span:nth-child(even) { margin-top: 21px; }
+
+/* Bolletje aan het uiteinde van het steeltje */
+.help__sample-timeline span::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--red-deep);
+}
+
+.help__sample-timeline span:nth-child(even)::before {
+    top: auto;
+    bottom: -5px;
+}
+
+/* De plek van nu: donkerrood */
+.help__sample-timeline span.is-now,
+.help__sample-timeline span.is-now::before { background: var(--red-dark); }
+
+/* Wit lijntje dwars over de balk, iets rechts van het bolletje van nu */
 .help__sample-timeline span.is-now::after {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 45%;
+    left: 8px;
+    top: -8px;                 /* = 13px van boven: steekt net boven en onder de balk uit */
     width: 2px;
+    height: 10px;
     background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
 }
 
 .help__tip {

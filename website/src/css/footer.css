@@ -4,6 +4,7 @@
     border-top: 1px solid #eee;
     background: #fff;
     margin-top: 3rem;
+    padding: 0 var(--edge); /* zelfde rand als zoekknop en logo (header.css) */
 }
 
 /* Startpagina: het grijze videoblok sluit direct aan op de footer, zonder
@@ -11,10 +12,12 @@
    staat"; de 404-pagina houdt zo gewoon zijn witruimte boven de footer. */
 .site-main:has(> .player) + .site-footer { margin-top: 0; }
 
+/* Tekst begint bij de zoekknop en eindigt bij het logo, net als de inhoud
+   erboven (--content-width, zie header.css). */
 .footer-inner {
-    max-width: 1000px;
+    max-width: var(--content-width);
     margin: 0 auto;
-    padding: 3rem 2rem 2rem;
+    padding: 3rem 0 2rem;
     font-size: 0.95rem;
     color: var(--black);
 }
@@ -106,7 +109,7 @@
 .footer-kvk p { margin: 0; }
 
 @media (max-width: 1024px) {
-    .footer-inner { padding: 2rem 1.5rem 1.5rem; }
+    .footer-inner { padding: 2rem 0 1.5rem; }
     .footer-columns { grid-template-columns: 1fr 1fr; gap: 2rem; }
 }
 @media (max-width: 768px) {

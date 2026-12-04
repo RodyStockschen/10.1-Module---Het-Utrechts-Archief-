@@ -11,6 +11,8 @@ return [
         'searchSubmit' => 'Zoeken ›',
         'contact' => 'Contact',
         'langToggle' => 'English',
+        'menuOpen'  => 'Menu',    // menuknop op tablet/telefoon (dicht)
+        'menuClose' => 'Sluiten', // menuknop als het menu open is
         'menu' => [
             'onderzoek'  => 'Onderzoek',
             'ontdekken'  => 'Ontdekken',
@@ -39,6 +41,14 @@ return [
         'fullscreen_exit' => 'Volledig scherm sluiten',
         'waypoints_hide'  => 'Info in de video verbergen',
         'waypoints_show'  => 'Info in de video tonen',
+        'hotspot_hint'    => 'Klik hier voor meer info',
+    ],
+    // Beginvenster bij het openen van de site (includes/intro.php). B1-niveau, groep 5/6.
+    'intro' => [
+        'title'   => 'Welkom aan boord!',
+        'text'    => 'Maak een boottocht over de Oudegracht van bijna 100 jaar geleden. Wil je eerst weten hoe het werkt?',
+        'explain' => 'Uitleg',
+        'start'   => 'Start',
     ],
     // Uitlegvenster + colofon (includes/help.php). Teksten op B1-niveau, groep 5/6.
     'help' => [
@@ -48,7 +58,7 @@ return [
         'step1_title' => 'Start de film',
         'step1_text'  => 'Druk op ▶ om de film te starten. De film is uit 1929 en heeft geen geluid.',
         'step2_title' => 'Volg de boot op de kaart',
-        'step2_text'  => 'De witte cirkel op de kaart laat zien waar de boot nu vaart. De rode lijn is de route die je al hebt gevaren.',
+        'step2_text'  => 'De pulserende stip op de kaart laat zien waar de boot nu vaart. De rode lijn en de donkerrode stippen laten zien waar je al bent geweest.',
         'step3_title' => 'Klik op het rode label',
         'step3_text'  => 'Zie je in de film een rood label met een witte stip? Daarop staat welke plek het is. Klik erop voor oude foto\'s en kaarten.',
         'sample_place' => 'Gaardbrug', // tekst in het mini-label bij stap 3 (alleen een voorbeeld)

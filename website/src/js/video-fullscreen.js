@@ -1,4 +1,4 @@
-// Volledig scherm voor de video, MÉT de pulserende stip en de pop-up erbij.
+// Volledig scherm voor de video, MÉT het rode label en de pop-up erbij.
 //
 // Waarom een eigen knop? De volledig-scherm-knop van de browser maakt alléén
 // het <video>-element groot. Alles wat eroverheen ligt (onze stip) en de
@@ -28,9 +28,21 @@ export function initVideoFullscreen() {
   const enter = () => (wrap.requestFullscreen ? wrap.requestFullscreen() : wrap.webkitRequestFullscreen())
   const exit = () => (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen())
 
-  btn.addEventListener('click', () => {
+  function toggle() {
     const result = fullscreenElement() === wrap ? exit() : enter()
     result?.catch?.(() => {}) // geweigerd door de browser? Dan gebeurt er gewoon niets.
+  }
+
+  btn.addEventListener('click', toggle)
+
+  // Dubbelklik op de film zelf = volledig scherm aan/uit (zoals bij YouTube).
+  // Alleen op het <video>-element: een dubbelklik op een knop of het rode
+  // label telt niet. preventDefault: anders maakt de browser zelf alleen de
+  // video groot, zonder label en pop-up.
+  const video = wrap.querySelector('video')
+  video?.addEventListener('dblclick', (e) => {
+    e.preventDefault()
+    toggle()
   })
 
   // Wordt ook aangeroepen als je met Esc uit volledig scherm gaat.

@@ -422,7 +422,7 @@ body.cms-body {
     object-fit: contain;
 }
 
-/* De pulserende stip zoals op de site (open, met naam). Boven de videobalk. */
+/* Het rode label zoals op de site (donkerrood, met naam). Boven de videobalk. */
 .time-preview__dot {
     position: absolute;
     left: 50%;
@@ -435,7 +435,7 @@ body.cms-body {
     padding: 0 0.85rem 0 0.6rem;
     border: 2px solid #fff;
     border-radius: 999px;
-    background: var(--red);
+    background: var(--red-dark); /* zelfde donkerrood als het label op de site */
     color: #fff;
     font-size: 0.8rem;
     font-weight: 600;

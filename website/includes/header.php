@@ -65,15 +65,43 @@ $menu = [
 <body class="<?= e($body_class) ?>">
 <header class="site-header" data-dropdowns>
     <div class="header-inner">
-        <button class="search-toggle" type="button" aria-controls="site-search" aria-expanded="false" data-search-toggle>
+        <!-- aria-label = de naam van de knop voor schermlezers (het icoon zelf
+             is verborgen met aria-hidden, dus anders had de knop geen naam). -->
+        <button class="search-toggle" type="button" aria-controls="site-search" aria-expanded="false"
+                aria-label="<?= e(t('header.searchOpenen')) ?>" data-search-toggle>
+            <!-- Vergrootglas als SVG in plaats van een plaatje: dikte en kleur
+                 regel je zo met code. stroke-width = lijndikte (ring 2,6 en
+                 steel 3,4: iets vetter dan het oude icoon). -->
             <span class="search_icon" aria-hidden="true">
-                <img src="/assets/img/search_icon.png" alt="<?= e(t('header.searchIconAlt')) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                    <circle cx="10" cy="10.5" r="7.3" stroke-width="2.6"/>
+                    <path d="M15.2 15.7l6 6" stroke-width="3.4"/>
+                </svg>
             </span>
             <span class="search_close" hidden>✕</span>
             <span class="search_openen_"><?= e(t('header.searchOpenen')) ?></span>
         </button>
 
-        <nav class="main-nav" aria-label="<?= e(t('header.menu.onderzoek')) ?>">
+        <!-- Menuknop voor tablet en telefoon (net als hetutrechtsarchief.nl).
+             Opent het menu als een wit paneel over de pagina. Icoon en tekst
+             wisselen tussen ☰ "Menu" en ✕ "Sluiten" (mobile-menu.js).
+             Op een groot scherm verborgen: daar staat het menu gewoon in de header. -->
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false"
+                data-menu-toggle
+                data-label-open="<?= e(t('header.menuOpen')) ?>"
+                data-label-close="<?= e(t('header.menuClose')) ?>">
+            <span class="menu-toggle__box" aria-hidden="true">
+                <svg class="menu-toggle__bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                    <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/>
+                </svg>
+                <svg class="menu-toggle__cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                    <path d="M5 5l14 14M19 5L5 19"/>
+                </svg>
+            </span>
+            <span class="menu-toggle__label" data-menu-label><?= e(t('header.menuOpen')) ?></span>
+        </button>
+
+        <nav class="main-nav" id="site-menu" aria-label="<?= e(t('header.menuOpen')) ?>">
             <ul class="main-nav__list">
                 <?php foreach ($menu as $key => $items): ?>
                     <li class="<?= e($key) ?>_nav" data-dropdown="<?= e($key) ?>">

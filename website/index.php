@@ -48,21 +48,27 @@ require __DIR__ . '/includes/header.php';
     <div class="player__stage">
         <div class="player__video-wrap">
             <!-- controlsList="nofullscreen": verbergt de volledig-scherm-knop van de
-                 browser (Chrome/Edge). Die maakt alleen de video groot, waardoor de
-                 pulserende stip en de pop-up wegvallen. We gebruiken onze eigen knop. -->
+                 browser (Chrome/Edge). Die maakt alleen de video groot, waardoor
+                 het rode label en de pop-up wegvallen. We gebruiken onze eigen knop.
+                 loop: is de film afgelopen, dan begint hij vanzelf opnieuw. -->
             <video class="player__video"
                    data-video
                    controls
                    controlsList="nofullscreen"
                    preload="metadata"
                    poster=""
+                   loop
                    playsinline>
                 <source src="/assets/video/hua-oudegracht-1929-mail.mp4" type="video/mp4">
             </video>
 
-            <!-- Rood locatielabel met pulserende stip en meteen de naam van de plek.
+            <!-- Rood locatielabel met een witte stip en meteen de naam van de plek.
                  Eén klik = pop-up met archiefstukken (player.js) -->
             <div class="player__hotspot" data-hotspot hidden>
+                <!-- Korte hint boven het label, alleen na "Start" in het beginvenster
+                     (intro.js + player.js). aria-hidden: puur een visuele aanwijzing,
+                     de knop zelf heeft al een naam. -->
+                <span class="player__hotspot-hint" data-hotspot-hint aria-hidden="true" hidden><?= e(t('home.hotspot_hint')) ?></span>
                 <button class="player__hotspot-btn" type="button" data-hotspot-btn aria-haspopup="dialog">
                     <span class="player__hotspot-dot" aria-hidden="true"></span>
                     <span class="player__hotspot-label" data-hotspot-label></span>
@@ -105,6 +111,62 @@ require __DIR__ . '/includes/header.php';
                     <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
                 </svg>
             </button>
+        </div>
+
+        <!-- De tijdlijn staat in de HTML tussen de video en de kaart. Zo komt hij
+             op telefoon en tablet (alles onder elkaar) direct onder de video.
+             Op een groot scherm zet player.css hem met grid-template-areas onder
+             de video én de kaart.
+             Geen zichtbare kop; role="group" + aria-label laat een schermlezer
+             de naam van de tijdlijn wel voorlezen. -->
+        <?php
+        // De tijdlijn volgt altijd de film: op begintijd sorteren. (De volgorde
+        // uit het CMS kan anders zijn; die gebruikt de rest van de pagina.)
+        $timelineLocations = $locations;
+        usort($timelineLocations, fn($a, $b) => (float)$a['video_start_sec'] <=> (float)$b['video_start_sec']);
+        ?>
+        <!-- data-timeline-window: op de telefoon een klein venster dat meescrolt
+             met de film (player.css + player.js) -->
+        <div class="timeline" data-timeline-window role="group" aria-label="<?= e(t('home.timeline_label')) ?>">
+            <!-- Elke plek krijgt evenveel ruimte op de tijdlijn, ook een plek van
+                 maar 7 seconden. Zo zijn alle namen leesbaar.
+                 --count = aantal plekken; player.css maakt daar kolommen van
+                 (op de telefoon: rijen, want daar staat de tijdlijn rechtop). -->
+            <div class="timeline__track" data-timeline style="--count: <?= count($timelineLocations) ?>">
+                <!-- De balk: één blok per plek, donkerrood = waar de film nu is.
+                     Klik = naar precies dat moment, slepen = door de film spoelen
+                     (player.js). Alleen voor muis en vinger; met de Tab-toets
+                     gebruik je de knoppen hieronder. -->
+                <div class="timeline__bar" data-timeline-bar aria-hidden="true">
+                    <?php foreach ($timelineLocations as $loc): ?>
+                        <span class="timeline__block"
+                              data-block="<?= (int)$loc['id'] ?>"
+                              data-start="<?= (float)$loc['video_start_sec'] ?>"
+                              data-end="<?= (float)$loc['video_end_sec'] ?>"></span>
+                    <?php endforeach; ?>
+                    <!-- Wit lijntje: waar de film nu is (player.js zet de plek) -->
+                    <span class="timeline__playhead"></span>
+                </div>
+
+                <!-- Per plek een bolletje met een steeltje naar de balk, plus de
+                     begintijd en de naam. Om en om boven (up) en onder (down) de
+                     balk, net als in een tijdlijn-poster. Klik = naar het begin
+                     van die plek. -->
+                <?php foreach ($timelineLocations as $i => $loc): ?>
+                    <button class="timeline__point timeline__point--<?= $i % 2 === 0 ? 'up' : 'down' ?>"
+                            type="button"
+                            data-point="<?= (int)$loc['id'] ?>"
+                            data-start="<?= (float)$loc['video_start_sec'] ?>"
+                            style="--i: <?= $i + 1 ?>">
+                        <span class="timeline__label">
+                            <span class="timeline__time"><?= e(format_time((float)$loc['video_start_sec'])) ?></span>
+                            <span class="timeline__name"><?= e($loc['name']) ?></span>
+                        </span>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <span class="timeline__stem" aria-hidden="true"></span>
+                    </button>
+                <?php endforeach; ?>
+            </div>
         </div>
 
         <aside class="minimap" aria-label="<?= e(t('home.map_label')) ?>">
@@ -159,32 +221,6 @@ require __DIR__ . '/includes/header.php';
                 </div>
             </div>
         </aside>
-    </div>
-
-    <!-- Geen zichtbare kop; role="group" + aria-label laat een schermlezer
-         de naam van de tijdlijn wel voorlezen. -->
-    <div class="timeline" role="group" aria-label="<?= e(t('home.timeline_label')) ?>">
-        <!-- Lichtrode balk = momenten zonder locatie (klik = naar dat moment).
-             Rode blokken = locaties; donkerrood = waar de film nu is. -->
-        <div class="timeline__track" data-timeline>
-            <?php foreach ($locations as $loc):
-                $leftPct  = (float)$loc['video_start_sec'] / 183 * 100;
-                $widthPct = ((float)$loc['video_end_sec'] - (float)$loc['video_start_sec']) / 183 * 100;
-                $startLabel = format_time((float)$loc['video_start_sec']); // bijv. 105 → "1:45"
-            ?>
-                <button class="timeline__segment"
-                        type="button"
-                        data-segment="<?= (int)$loc['id'] ?>"
-                        data-start="<?= (float)$loc['video_start_sec'] ?>"
-                        style="left: <?= $leftPct ?>%; width: <?= $widthPct ?>%;"
-                        title="<?= e($loc['name']) ?>">
-                    <span class="timeline__segment-time"><?= e($startLabel) ?></span>
-                    <span class="timeline__segment-label"><?= e($loc['name']) ?></span>
-                </button>
-            <?php endforeach; ?>
-            <!-- Verticaal lijntje: waar de film nu is (player.js zet de positie) -->
-            <div class="timeline__playhead" data-timeline-playhead aria-hidden="true"></div>
-        </div>
     </div>
 </section>
 
@@ -263,5 +299,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <?php require __DIR__ . '/includes/help.php'; ?>
+
+<?php require __DIR__ . '/includes/intro.php'; ?>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

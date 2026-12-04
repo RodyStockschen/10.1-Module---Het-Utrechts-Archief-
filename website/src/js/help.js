@@ -1,7 +1,10 @@
 // "Zo werkt het"-venster met colofon + hint (HTML: includes/help.php, opmaak: help.css)
 //
-// - Opent NIET vanzelf. Bij het openen van de site verschijnt een kleine hint
-//   naast de ?-knop, die na ±20 seconden weer verdwijnt.
+// - Opent NIET vanzelf. Na "Start" in het beginvenster (intro.js) verschijnt
+//   een kleine hint naast de ?-knop, die na ±20 seconden weer verdwijnt.
+//   Kiest de bezoeker in het beginvenster "Uitleg", dan opent dit venster
+//   meteen en komt de hint niet meer. Zonder beginvenster komt de hint vanzelf.
+// - initHelp() geeft { open, showHint } terug, zodat intro.js die kan gebruiken.
 // - Openen via de ?-knop (of de hint): het venster komt met een genie-effect
 //   uit de knop tevoorschijn (zoals een venster op de Mac uit het Dock).
 // - Sluiten: dezelfde animatie achteruit, het venster wordt de knop in gezogen.
@@ -137,7 +140,10 @@ export function initHelp() {
   hint?.querySelector('[data-help-hint-open]')?.addEventListener('click', open)
   hint?.querySelector('[data-help-hint-close]')?.addEventListener('click', hideHint)
 
-  setTimeout(showHint, HINT_DELAY_MS)
+  // Met beginvenster bepaalt intro.js of en wanneer de hint komt
+  if (!document.querySelector('[data-intro]')) setTimeout(showHint, HINT_DELAY_MS)
+
+  return { open, showHint: () => setTimeout(showHint, HINT_DELAY_MS) }
 }
 
 // Houdt de Tab-toets binnen het venster (anders tab je naar de pagina erachter).

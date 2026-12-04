@@ -27,7 +27,10 @@ export function initFocusPicker() {
 
   // Scale (CSS pixels per image pixel). Translate (CSS px) offset van center.
   let scale = 1, tx = 0, ty = 0, baseFit = 1
-  const ZOOM_MIN = 1, ZOOM_MAX = 6
+  // Max 20×: de minikaart staat nu op 12×. Was dit 6, dan zakte de zoom
+  // terug naar 6× zodra je deze pagina opsloeg. (Zelfde grens als
+  // save_minimap_focus() in includes/settings.php.)
+  const ZOOM_MIN = 1, ZOOM_MAX = 20
 
   function apply() {
     stage.style.transform =

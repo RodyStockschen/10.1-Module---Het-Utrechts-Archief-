@@ -24,7 +24,7 @@ function settings(): array {
 function save_minimap_focus(float $x, float $y, float $zoom): void {
     $x    = max(0, min(100, $x));
     $y    = max(0, min(100, $y));
-    $zoom = max(1, min(8, $zoom));
+    $zoom = max(1, min(20, $zoom)); // zelfde grens als ZOOM_MAX in src/js/focus-picker.js
     q('UPDATE settings SET minimap_focus_x = ?, minimap_focus_y = ?, minimap_focus_zoom = ? WHERE id = 1',
       [$x, $y, $zoom]);
 }

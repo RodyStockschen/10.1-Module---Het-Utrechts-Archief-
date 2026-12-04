@@ -1,9 +1,10 @@
 /* Geport uit 6.1 _legacy_php/css/style.css — zelfde kleuren, font en layout. */
 
 :root {
-    --green: #166a5a;
+    --green: #166a5a;         /* groene titelbalk "Ontdek de Oudegracht" én de zoekknop */
+    --green-hover: #11574a;   /* zoekknop onder de muis of open: een tint donkerder */
     --green-dark: #247065;
-    --green-light: #288074;   /* zoekknop, zelfde als hetutrechtsarchief.nl */
+    --green-light: #288074;   /* lichter groen, o.a. de vraagteken-knop van de uitleg */
     --red: #e44421;
     --red-deep: #d72f19;      /* HUA-logorood; ook de locatieblokken in de tijdlijn */
     /* Extra tinten rood voor de tijdlijn: */
@@ -16,16 +17,33 @@
     --brown: rgba(139, 111, 71, 0.95);
     --font: system-ui, Arial, sans-serif;
     --ease-out: cubic-bezier(0.39, 0.575, 0.565, 1); /* zelfde easing als HUA */
+
+    /* UITLIJNING — de zoekknop (links) en het logo (rechts) staan --edge
+       van de rand van een strook van max. --page-width breed, net als op
+       hetutrechtsarchief.nl. De inhoud van de pagina (groene titelbalk,
+       video/kaart/tijdlijn, footer, 404) gebruikt dezelfde getallen. Zo begint
+       alles precies bij de zoekknop en eindigt het precies bij het logo.
+       --edge wordt kleiner op kleinere schermen (zie onderaan dit bestand). */
+    --page-width: 1200px;
+    --edge: 15px;
+    --content-width: calc(var(--page-width) - 2 * var(--edge)); /* 1170px */
+
+    /* Hoogte van de vaste header (op de telefoon lager, net als HUA) */
+    --header-h: 75px;
+
+    /* Blauw van het menu op tablet en telefoon, zelfde als hetutrechtsarchief.nl */
+    --blue: #455cc7;
+    --blue-hover: #3b4ea9;    /* menuknop onder de muis: een tint donkerder */
 }
 
 body {
     margin: 0;
     font-family: var(--font);
     color: var(--black);
-    padding-top: 75px;
+    padding-top: var(--header-h); /* ruimte voor de vaste header */
 }
 
-.site-main { min-height: calc(100vh - 75px); }
+.site-main { min-height: calc(100vh - var(--header-h)); }
 
 /* HEADER */
 .site-header {
@@ -41,17 +59,16 @@ body {
 /* Zoekknop en logo staan "absolute" (los van de rest), net als op
    hetutrechtsarchief.nl. Daarom:
    - padding-left 90px  → ruimte voor de zoekknop (15 + 60 + 15)
-   - max-width 1200px   → zelfde containerbreedte als HUA én als de
-                          video/kaart eronder, dus alles lijnt uit.
+   - max-width          → zelfde strook als HUA (--page-width, zie :root)
    Het menu wordt met margin-left: auto naar rechts geduwd (zie .main-nav). */
 .header-inner {
     display: flex;
     align-items: center;
     padding: 0 3rem 0 90px;
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     overflow: visible;
-    height: 75px;
+    height: var(--header-h);
     position: relative;
 }
 
@@ -63,7 +80,7 @@ body {
    1. oude logo vervaagt → 2. blok krimpt/groeit → 3. nieuwe logo verschijnt. */
 .site-logo {
     position: absolute;
-    right: 15px;
+    right: var(--edge);       /* rechterkant van het logo = einde van de inhoud */
     top: 15px;
     width: 120px;
     height: 120px;
@@ -91,16 +108,17 @@ body {
 
 /* ZOEKKNOP — maten 1-op-1 van hetutrechtsarchief.nl: groen vierkant van
    60x60 linksboven dat precies tot de onderrand van de header loopt.
+   Kleur: hetzelfde groen als de titelbalk "Ontdek de Oudegracht".
    --search-icon bepaalt de icoongrootte (wordt kleiner op kleine schermen). */
 .search-toggle {
     --search-icon: 24px;
     position: absolute;
-    left: 15px;
+    left: var(--edge);        /* linkerkant van de zoekknop = begin van de inhoud */
     top: 15px;
     width: 60px;
     height: 60px;
     padding: 0;
-    background: var(--green-light);
+    background: var(--green);
     border: none;
     color: #fff;
     display: flex;
@@ -112,10 +130,10 @@ body {
 
 /* Donkerder bij hover en zolang de zoekbalk open staat (zoals HUA). */
 .search-toggle:hover,
-.search-toggle[aria-expanded="true"] { background: var(--green-dark); }
+.search-toggle[aria-expanded="true"] { background: var(--green-hover); }
 
 .search-toggle .search_close { font-size: var(--search-icon); font-weight: 600; line-height: 1; }
-.search_icon img { width: var(--search-icon); height: var(--search-icon); object-fit: contain; display: block; }
+.search_icon svg { width: var(--search-icon); height: var(--search-icon); display: block; }
 .search_openen_ { display: none; }
 
 /* margin-left: auto duwt het menu naar rechts, tegen het logo aan.
@@ -252,7 +270,7 @@ body {
 }
 
 .search-bar__form button {
-    background: var(--green-dark);
+    background: var(--green);   /* zelfde groen als de zoekknop */
     border: none;
     padding: 0.5rem 1.3rem;
     color: white;
@@ -275,7 +293,6 @@ body {
 @media (max-width: 768px) {
     .header-inner { padding: 0.5rem 1rem; gap: 0.75rem; }
     .main-nav__link { font-size: 0.85rem; padding: 0.5rem 0.3rem; }
-    .main-nav__link span:not(.dropdown_arrow) { display: none; }
     .contact_nav a, .english_nav a { font-size: 0.85rem; }
     .search-bar { padding: 0 1rem; }
 }
@@ -285,31 +302,169 @@ body {
    Dit blok staat bewust onderaan, zodat het voorrang krijgt op de
    padding-regels hierboven. padding-left van .header-inner = ruimte voor
    de zoekknop (afstand links + breedte + marge), zodat het menu er nooit
-   overheen schuift. */
+   overheen schuift.
+   --edge = afstand van zoekknop en logo tot de rand. Die geldt ook voor de
+   inhoud van de pagina, dus alles schuift mee. */
 @media (max-width: 1199px) {
-    .site-logo              { right: 12px; top: 12px; width: 96px; height: 96px; }
+    :root                   { --edge: 12px; }
+    .site-logo              { top: 12px; width: 96px; height: 96px; }
     .is-scrolled .site-logo { width: 48px; height: 48px; }
-    .search-toggle          { left: 12px; top: 12px; width: 48px; height: 48px; --search-icon: 20px; }
+    .search-toggle          { top: 12px; width: 48px; height: 48px; --search-icon: 20px; }
     .header-inner           { padding-left: 72px; }
 }
 
 @media (max-width: 959px) {
-    .site-logo              { right: 9px; top: 9px; width: 72px; height: 72px; }
+    :root                   { --edge: 9px; }
+    .site-logo              { top: 9px; width: 72px; height: 72px; }
     .is-scrolled .site-logo { width: 36px; height: 36px; }
-    .search-toggle          { left: 9px; top: 9px; width: 36px; height: 36px; --search-icon: 18px; }
+    .search-toggle          { top: 9px; width: 36px; height: 36px; --search-icon: 18px; }
     .header-inner           { padding-left: 54px; }
-    /* Menu iets compacter, zodat het tussen zoekknop en logo past. */
-    .main-nav__list         { gap: 0.25rem; }
-    .main-nav__link         { padding-left: 0.25rem; padding-right: 0.25rem; }
 }
 
 @media (max-width: 719px) {
-    .site-logo              { right: 10px; top: 8px; width: 64px; height: 64px; }
+    :root                   { --edge: 10px; --header-h: 52px; } /* lagere header, zoals HUA */
+    .site-logo              { top: 8px; width: 64px; height: 64px; }
     .is-scrolled .site-logo { width: 44px; height: 44px; }
-    .search-toggle          { left: 10px; top: 8px; width: 44px; height: 44px; }
+    .search-toggle          { top: 8px; width: 44px; height: 44px; }
     .header-inner           { padding-left: 64px; }
-    .main-nav__list         { gap: 0.125rem; }
-    .main-nav__link         { padding-left: 0.2rem; padding-right: 0.2rem; }
+}
+
+/* ============================================================================
+   MENU OP TABLET EN TELEFOON (t/m 959px), net als hetutrechtsarchief.nl:
+   een blauwe knop ☰ "Menu". Die opent het menu als een wit paneel onder de
+   header, over de hele pagina; de knop wordt dan ✕ "Sluiten".
+   mobile-menu.js zet alleen de class .is-menu-open op <body>; de rest doet
+   de CSS hieronder.
+   ============================================================================ */
+.menu-toggle { display: none; } /* groot scherm: het menu staat gewoon in de header */
+
+@media (max-width: 959px) {
+    /* Knop = blauw vierkant met icoon + het woord "Menu" ernaast */
+    .menu-toggle {
+        position: absolute;
+        left: calc(var(--edge) * 2 + 36px); /* rechts naast de zoekknop: 9 + 36 + 9 */
+        top: 9px;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 0.5rem 0 0;
+        border: 0;
+        background: none;
+        color: #333;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .menu-toggle__box {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        background: var(--blue);
+        color: #fff;
+        transition: background 0.2s ease;
+    }
+
+    .menu-toggle:hover .menu-toggle__box { background: var(--blue-hover); }
+
+    /* Zichtbare focus (Tab-toets) om het blauwe vierkant */
+    .menu-toggle:focus-visible { outline: none; }
+    .menu-toggle:focus-visible .menu-toggle__box { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+    .menu-toggle__box svg { width: 20px; height: 20px; }
+
+    /* ☰ als het menu dicht is, ✕ als het open is */
+    .menu-toggle__cross,
+    .menu-toggle[aria-expanded="true"] .menu-toggle__bars { display: none; }
+    .menu-toggle[aria-expanded="true"] .menu-toggle__cross { display: block; }
+
+    /* Het menu zelf is verborgen, tot je op Menu drukt … */
+    .main-nav { display: none; }
+
+    /* … dan wordt het een wit paneel van de onderkant van de header tot de
+       onderkant van het scherm. Past het niet (submenu open), dan scrolt het
+       paneel zelf; overscroll-behavior: de pagina erachter scrolt niet mee. */
+    .is-menu-open .main-nav {
+        display: block;
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 1.25rem var(--edge) 2.5rem 100px; /* 100px inspringen, zoals HUA */
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #fff;
+    }
+
+    /* Items onder elkaar, in het blauw; het pijltje (›) zwart, zoals HUA */
+    .is-menu-open .main-nav__list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .is-menu-open .main-nav__link,
+    .is-menu-open .contact_nav a,
+    .is-menu-open .english_nav a {
+        min-height: 44px;     /* groot genoeg om met je vinger te raken */
+        padding: 0;
+        gap: 0.6rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--blue);
+    }
+
+    .is-menu-open .english_nav a { font-weight: 400; } /* schuin en dun, zoals HUA */
+
+    /* Ook zwart als het submenu open is (het computermenu maakt hem dan wit) */
+    .is-menu-open .main-nav__link .dropdown_arrow {
+        color: var(--black);
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+
+    /* Submenu (bv. Onderzoek): geen rood blok zoals op de computer. Het
+       pijltje draait en de items komen eronder, ingesprongen. */
+    .is-menu-open .dropdown_open > .main-nav__link {
+        background: none;
+        color: var(--blue);
+    }
+
+    .is-menu-open .dropdown-menu {
+        position: static;
+        min-width: 0;
+        padding: 0 0 0.5rem 1.55rem; /* begint onder de tekst, niet onder het pijltje */
+        border: 0;
+        background: none;
+        font-weight: 400;
+    }
+
+    .is-menu-open .dropdown-menu li a {
+        padding: 0.6rem 0;    /* ± 44px hoog: goed te raken met je vinger */
+        color: #333;
+    }
+}
+
+@media (max-width: 719px) {
+    /* Telefoon: de Menu-knop staat helemaal links (44x44), op de plek van
+       de zoekknop */
+    .menu-toggle { left: var(--edge); top: 8px; }
+    .menu-toggle__box { width: 44px; height: 44px; }
+    .menu-toggle__box svg { width: 24px; height: 24px; }
+
+    /* De zoekknop staat rechtsboven, op de plek van het logo, en alleen als
+       het menu of de zoekbalk open is (zoals HUA). Het logo maakt dan plaats.
+       :has() = "de header waarin de zoekknop open staat". */
+    .search-toggle { display: none; left: auto; right: var(--edge); }
+    .is-menu-open .search-toggle,
+    .search-toggle[aria-expanded="true"] { display: flex; }
+    .is-menu-open .site-logo,
+    .site-header:has(.search-toggle[aria-expanded="true"]) .site-logo { display: none; }
 }
 
 /* Geen logo-animatie voor bezoekers die "minder beweging" hebben aangezet

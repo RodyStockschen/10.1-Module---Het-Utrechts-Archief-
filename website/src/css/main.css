@@ -4,6 +4,7 @@
 @import './modal.css';
 @import './help.css';
 @import './genie.css';
+@import './intro.css';
 
 * { box-sizing: border-box; }
 
@@ -39,3 +40,8 @@ a { color: inherit; }
 }
 
 .button:hover { opacity: 0.9; }
+
+/* 404-pagina: zelfde randen als de rest van de site (begint bij de
+   zoekknop, eindigt bij het logo; --edge en --content-width uit header.css). */
+.hero { padding: 2rem var(--edge) 3rem; }
+.hero__inner { max-width: var(--content-width); margin: 0 auto; }

@@ -3,7 +3,7 @@
    Tijdens de animatie wordt het venster in dunne horizontale reepjes
    geknipt. Elk reepje wordt apart vervormd en verschoven richting de knop,
    zodat het venster als door een trechter de knop in wordt gezogen.
-   Gebruikt door het uitlegvenster (?-knop) en de pop-up (pulserende stip).
+   Gebruikt door het uitlegvenster (?-knop) en de pop-up (rood label, stip op de kaart).
    ============================================================================ */
 .genie-layer {
     position: fixed;
@@ -21,5 +21,5 @@
 
 /* De knop waar het venster in/uit gaat, tijdens de animatie boven de
    reepjes en de donkere achtergrond. Zo zie je het venster er echt "in"
-   verdwijnen. (modal.js zet deze class op de pulserende stip.) */
+   verdwijnen. (modal.js zet deze class op de knop waar de pop-up uit komt.) */
 .genie-target { z-index: 9200 !important; }

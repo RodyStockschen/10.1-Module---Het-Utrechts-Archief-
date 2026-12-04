@@ -11,6 +11,8 @@ return [
         'searchSubmit' => 'Search ›',
         'contact' => 'Contact',
         'langToggle' => 'Nederlands',
+        'menuOpen'  => 'Menu',
+        'menuClose' => 'Close',
         'menu' => [
             'onderzoek'  => 'Research',
             'ontdekken'  => 'Discover',
@@ -39,6 +41,14 @@ return [
         'fullscreen_exit' => 'Exit full screen',
         'waypoints_hide'  => 'Hide info in the video',
         'waypoints_show'  => 'Show info in the video',
+        'hotspot_hint'    => 'Click here for more info',
+    ],
+    // Welcome dialog when the site opens (includes/intro.php).
+    'intro' => [
+        'title'   => 'Welcome aboard!',
+        'text'    => 'Take a boat trip along the Oudegracht of almost 100 years ago. Would you like to know how it works first?',
+        'explain' => 'How it works',
+        'start'   => 'Start',
     ],
     // Help dialog + credits (includes/help.php).
     'help' => [
@@ -48,7 +58,7 @@ return [
         'step1_title' => 'Start the film',
         'step1_text'  => 'Press ▶ to start the film. It was made in 1929 and has no sound.',
         'step2_title' => 'Follow the boat on the map',
-        'step2_text'  => 'The white circle on the map shows where the boat is now. The red line is the route you have already travelled.',
+        'step2_text'  => 'The pulsing dot on the map shows where the boat is now. The red line and the dark red dots show where you have already been.',
         'step3_title' => 'Click the red label',
         'step3_text'  => 'Do you see a red label with a white dot in the film? It tells you which place it is. Click it for old photos and maps.',
         'sample_place' => 'Gaardbrug', // text in the mini label at step 3 (just an example)

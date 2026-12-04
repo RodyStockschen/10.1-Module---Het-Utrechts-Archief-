@@ -21,7 +21,7 @@ export function createModal({ closeLabel = 'Close', archiveHead = 'Archive', yea
   const archiveTextEl = modal.querySelector('[data-modal-archive-text]')
   const itemsEl   = modal.querySelector('[data-modal-items]')
 
-  let origin = null   // knop waar de pop-up uit kwam (de pulserende stip)
+  let origin = null   // knop waar de pop-up uit kwam (het rode label of een stip op de kaart)
   let onClosed = null // wordt aangeroepen als de pop-up helemaal dicht is
   let busy = false    // geen dubbele animaties tegelijk
 
