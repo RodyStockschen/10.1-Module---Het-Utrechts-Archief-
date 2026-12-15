@@ -18,6 +18,7 @@ $page_title = $page_title ?? 'CMS';
         <nav class="cms-header__nav">
             <a href="/cms/">Dashboard</a>
             <a href="/cms/locaties.php">Locaties</a>
+            <a href="/cms/route.php">Route</a>
             <a href="/cms/archiefstukken.php">Archiefstukken</a>
             <a href="/cms/minimap-focus.php">Minimap</a>
             <a href="/" target="_blank">Site</a>

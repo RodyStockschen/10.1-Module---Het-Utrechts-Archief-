@@ -11,7 +11,7 @@ $rows = q(
      LEFT JOIN location_i18n ln ON ln.location_id = l.id AND ln.lang='nl'
      LEFT JOIN archive_i18n i ON i.archive_item_id = a.id AND i.lang='nl'
      LEFT JOIN archive_i18n e ON e.archive_item_id = a.id AND e.lang='en'
-     ORDER BY l.sort_order, a.sort_order, a.id"
+     ORDER BY l.video_start_sec, l.id, a.sort_order, a.id"
 )->fetchAll();
 
 $page_title = 'Archiefstukken';

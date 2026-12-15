@@ -9,7 +9,7 @@ $locations = q(
             i.name, i.short_description, i.archive_text
      FROM locations l
      JOIN location_i18n i ON i.location_id = l.id AND i.lang = ?
-     ORDER BY l.sort_order, l.video_start_sec",
+     ORDER BY l.video_start_sec, l.id",
     [$lang]
 )->fetchAll();
 
@@ -59,7 +59,7 @@ require __DIR__ . '/includes/header.php';
                    poster=""
                    loop
                    playsinline>
-                <source src="/assets/video/hua-oudegracht-1929-mail.mp4" type="video/mp4">
+                <source src="/assets/video/hua-oudegracht-1929-mail.mp4?v=5" type="video/mp4">
             </video>
 
             <!-- Rood locatielabel met een witte stip en meteen de naam van de plek.

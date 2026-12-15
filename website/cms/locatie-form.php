@@ -45,7 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'video_end_sec'   => $endSec ?? 0,
         'map_x_pct'       => max(0, min(100, (float)($_POST['map_x_pct'] ?? 50))),
         'map_y_pct'       => max(0, min(100, (float)($_POST['map_y_pct'] ?? 50))),
-        'sort_order'      => (int)($_POST['sort_order'] ?? 0),
+        // de volgorde volgt de starttijd: renumber_locations() hieronder zet hem goed
+        'sort_order'      => (int)$loc['sort_order'],
     ];
     $nameNl    = trim((string)($_POST['name_nl'] ?? ''));
     $shortNl   = trim((string)($_POST['short_nl'] ?? ''));
@@ -84,6 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 );
             }
 
+            renumber_locations(); // volgorde = starttijd (includes/route.php)
             db()->commit();
             $_SESSION['flash_success'] = 'Locatie opgeslagen.';
             header('Location: /cms/locaties.php');
@@ -132,10 +134,6 @@ require __DIR__ . '/_layout.php';
             <input id="slug" name="slug" type="text" required value="<?= e((string)$loc['slug']) ?>">
         </div>
 
-        <div class="cms-form__row">
-            <label for="sort_order">Sorteervolgorde</label>
-            <input id="sort_order" name="sort_order" type="number" value="<?= (int)$loc['sort_order'] ?>">
-        </div>
 
         <!-- Video-preview: zo komt deze locatie op de site in de video en de
              tijdlijn te staan. Werking: src/js/cms-time-preview.js
@@ -154,7 +152,7 @@ require __DIR__ . '/_layout.php';
                          data-duration="183">
                         <div class="time-preview__screen">
                             <video class="time-preview__video" data-time-preview-video
-                                   src="/assets/video/hua-oudegracht-1929-mail.mp4"
+                                   src="/assets/video/hua-oudegracht-1929-mail.mp4?v=5"
                                    controls preload="metadata" playsinline muted></video>
                             <!-- Zo ziet de pulserende stip eruit op de site (geel randje = deze locatie) -->
                             <div class="time-preview__dot" data-time-preview-dot hidden>

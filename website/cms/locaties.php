@@ -10,7 +10,7 @@ $rows = q(
      FROM locations l
      LEFT JOIN location_i18n i ON i.location_id = l.id AND i.lang='nl'
      LEFT JOIN location_i18n e ON e.location_id = l.id AND e.lang='en'
-     ORDER BY l.sort_order, l.video_start_sec"
+     ORDER BY l.video_start_sec, l.id"
 )->fetchAll();
 
 $page_title = 'Locaties';
@@ -20,7 +20,10 @@ require __DIR__ . '/_layout.php';
 <div class="cms-card">
     <div class="cms-flex">
         <h1>Locaties</h1>
-        <a href="/cms/locatie-form.php" class="cms-button">+ Nieuwe locatie</a>
+        <div>
+            <a href="/cms/route.php" class="cms-button cms-button--ghost">Route en tijden aanpassen</a>
+            <a href="/cms/locatie-form.php" class="cms-button">+ Nieuwe locatie</a>
+        </div>
     </div>
 
     <table class="cms-table">

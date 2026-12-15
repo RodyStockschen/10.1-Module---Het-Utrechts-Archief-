@@ -38,6 +38,7 @@ require __DIR__ . '/_layout.php';
     <p>
         <a href="/cms/locatie-form.php" class="cms-button">+ Nieuwe locatie</a>
         <a href="/cms/archiefstuk-form.php" class="cms-button">+ Nieuw archiefstuk</a>
+        <a href="/cms/route.php" class="cms-button cms-button--ghost">Route en tijden aanpassen</a>
         <a href="/cms/minimap-focus.php" class="cms-button cms-button--ghost">Minimap-gebied aanpassen</a>
     </p>
 </div>

@@ -18,7 +18,7 @@ $locations = q(
     "SELECT l.id, COALESCE(i.name, l.slug) AS label
      FROM locations l
      LEFT JOIN location_i18n i ON i.location_id = l.id AND i.lang='nl'
-     ORDER BY l.sort_order, l.id"
+     ORDER BY l.video_start_sec, l.id"
 )->fetchAll();
 
 if ($id > 0) {

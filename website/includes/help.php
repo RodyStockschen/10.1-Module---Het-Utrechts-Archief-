@@ -107,6 +107,18 @@ $mapUrl  = 'https://hetutrechtsarchief.nl/beeldmateriaal/detail/e829b91f-9834-a4
                     </p>
                     <a class="help__source" href="<?= e($mapUrl) ?>" target="_blank" rel="noopener"><?= e(t('help.view_source')) ?> ↗</a>
                 </div>
+
+                <!-- Geluid onder de film: echte opnames van de BBC (licentie vraagt om deze vermelding).
+                     Welke opnames precies: geluid-maken/opnames.sh -->
+                <div class="help__credit">
+                    <h3><?= e(t('help.sound_heading')) ?></h3>
+                    <p><?= e(t('help.sound_desc')) ?></p>
+                    <p class="help__credit-meta">
+                        BBC Sound Effects (sound-effects.bbcrewind.co.uk) © BBC ·
+                        <?= e(t('help.sound_license')) ?>
+                    </p>
+                    <a class="help__source" href="https://sound-effects.bbcrewind.co.uk/" target="_blank" rel="noopener"><?= e(t('help.view_sound')) ?> ↗</a>
+                </div>
             </section>
         </div>
 

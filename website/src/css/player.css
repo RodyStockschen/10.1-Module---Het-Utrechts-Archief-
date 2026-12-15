@@ -348,14 +348,13 @@
 .minimap__pin:hover .minimap__pin-dot { transform: scale(1.15); }
 
 /* De plek waar de film nu is (is-active) én de plekken waar de boot al
-   langs is geweest (is-visited, zie player.js): helemaal donkerrood, net als
-   in de tijdlijn. Ook de rand donkerrood, dus geen witte ring eromheen. (De
-   rand blijft wel bestaan, zodat de stip even groot blijft.) Deze stippen
-   pulseren niet: dat doet alleen de stip waar de boot nu is (hieronder). */
+   langs is geweest (is-visited, zie player.js): donkerrood midden, net als
+   in de tijdlijn, met de witte ring eromheen. Zo zie je het verschil met de
+   plekken die nog komen (lichter rood). Deze stippen pulseren niet: dat doet
+   alleen de stip waar de boot nu is (hieronder). */
 .minimap__pin.is-active .minimap__pin-dot,
 .minimap__pin.is-visited .minimap__pin-dot {
     background: var(--red-dark);
-    border-color: var(--red-dark);
 }
 
 /* MARKER — de stip "hier is de boot nu": donkerrood zonder witte rand, net
@@ -846,13 +845,11 @@
 .map-zoom__pin:hover .map-zoom__pin-dot { transform: scale(1.2); }
 
 /* De plek waar de film nu is en de plekken waar de boot al langs is
-   geweest: helemaal donkerrood, net als op de minikaart (player.js zet de
-   classes is-active en is-visited). Ook de rand donkerrood, dus geen witte
-   ring eromheen. */
+   geweest: donkerrood midden met de witte ring eromheen, net als op de
+   minikaart (player.js zet de classes is-active en is-visited). */
 .map-zoom__pin.is-active .map-zoom__pin-dot,
 .map-zoom__pin.is-visited .map-zoom__pin-dot {
     background: var(--red-dark);
-    border-color: var(--red-dark);
     box-shadow: 0 0 0 2px var(--red-dark), 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 

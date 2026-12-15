@@ -386,12 +386,17 @@ export function initPlayer() {
   })
 
   // Klik op het rode label: film pauzeren en de pop-up met een genie-effect
-  // uit het label laten komen. Bij sluiten gaat hij er weer in.
+  // uit het label laten komen. Bij sluiten gaat hij er weer in en speelt de
+  // film verder. Stond de film al op pauze, dan blijft hij op pauze.
   hotspotBtn?.addEventListener('click', async () => {
     if (!hotspotLocation) return
     hideHotspotHint() // de bezoeker heeft het label gevonden
+    const wasPlaying = !video.paused
     video.pause()
-    await modal.openForLocation(hotspotLocation, lang, { origin: hotspotBtn })
+    await modal.openForLocation(hotspotLocation, lang, {
+      origin: hotspotBtn,
+      onClosed: () => { if (wasPlaying) video.play().catch(() => {}) },
+    })
   })
 
   // Knop linksboven in de video: de info (rode labels) verbergen of weer

@@ -1,4 +1,5 @@
 // Volledig scherm voor de video, MÉT het rode label en de pop-up erbij.
+// Ook: één klik op de film = pauze/afspelen, dubbelklik = volledig scherm.
 //
 // Waarom een eigen knop? De volledig-scherm-knop van de browser maakt alléén
 // het <video>-element groot. Alles wat eroverheen ligt (onze stip) en de
@@ -42,7 +43,40 @@ export function initVideoFullscreen() {
   const video = wrap.querySelector('video')
   video?.addEventListener('dblclick', (e) => {
     e.preventDefault()
+    clearTimeout(clickTimer) // de eerste klik van de dubbelklik telt niet als pauze
     toggle()
+  })
+
+  // Eén klik op de film = pauze/afspelen (ook zoals bij YouTube).
+  // - We wachten even (CLICK_DELAY_MS): komt er nog een klik, dan is het een
+  //   dubbelklik (volledig scherm) en pauzeren we niet.
+  // - Alleen met de muis. Op een telefoon of tablet laat een tik de
+  //   videoknoppen zien; daar zou pauzeren juist storen.
+  // - Niet op de knoppenbalk onderin de video (afspelen, tijdbalk, volume):
+  //   die doet zelf al wat je aanklikt.
+  // - Sommige browsers (Firefox) pauzeren zelf al bij een klik. Is de film na
+  //   het wachten al veranderd, dan doen we niets, anders zou hij terugspringen.
+  const CLICK_DELAY_MS = 250
+  const CONTROLS_HEIGHT_PX = 56 // ongeveer de hoogte van de knoppenbalk van de browser
+  let clickTimer = null
+  let pausedAtPress = null
+
+  video?.addEventListener('pointerdown', (e) => {
+    pausedAtPress = e.pointerType === 'mouse' ? video.paused : null
+  })
+
+  video?.addEventListener('click', (e) => {
+    if (pausedAtPress === null) return                                // geen muis
+    if (e.offsetY > video.clientHeight - CONTROLS_HEIGHT_PX) return   // knoppenbalk
+    if (e.detail > 1) return                                          // tweede klik van een dubbelklik
+
+    const pausedBefore = pausedAtPress
+    clearTimeout(clickTimer)
+    clickTimer = setTimeout(() => {
+      if (video.paused !== pausedBefore) return // de browser deed het al
+      if (video.paused) video.play().catch(() => {})
+      else video.pause()
+    }, CLICK_DELAY_MS)
   })
 
   // Wordt ook aangeroepen als je met Esc uit volledig scherm gaat.
